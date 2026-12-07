@@ -114,7 +114,7 @@ def gemini_analyze(items):
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not configured. Use --dry-run to test RSS only.")
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     if not re.fullmatch(r"[A-Za-z0-9._-]+", model):
         raise RuntimeError("GEMINI_MODEL contains unsupported characters")
 
