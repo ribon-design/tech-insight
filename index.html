@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="毎日の技術ニュースと学習テーマ">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Tech Insight</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="topline"><span class="brand">◆ TECH INSIGHT</span><span id="updated" class="muted">更新情報を読み込み中</span></div>
+    <p class="eyebrow">YOUR DAILY TECH BRIEFING</p>
+    <h1>今日の技術トピック</h1>
+    <p class="sub">ニュースを読む。仕組みを理解する。次の一歩を学ぶ。</p>
+    <div id="chips" class="chips"></div>
+  </header>
+  <main>
+    <section class="toolbar">
+      <div><h2>本日のニュース</h2><p id="count" class="muted">読み込み中…</p></div>
+      <select id="categoryFilter" aria-label="カテゴリで絞り込み">
+        <option value="すべて">すべて</option>
+        <option>生成AI・LLM</option><option>Azure・クラウド</option>
+        <option>API・MCP</option><option>設計・アーキテクチャ</option><option>セキュリティ</option>
+        <option>その他</option>
+      </select>
+    </section>
+    <section id="news" class="news-list" aria-live="polite"><div class="loading">ニュースを読み込んでいます…</div></section>
+    <section id="learning" class="learning hidden"></section>
+    <footer><p>記事の詳細・最新情報は必ず配信元で確認してください。</p><p>Tech Insight · Personal learning dashboard</p></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

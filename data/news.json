@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-01 20:57 東京 (標準時)",
+  "categories": [
+    "生成AI・LLM",
+    "Azure・クラウド",
+    "API・MCP",
+    "設計・アーキテクチャ",
+    "セキュリティ"
+  ],
+  "news": [
+    {
+      "title": "Introducing Tool Retrieval in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+      "source": "Google AI Blog",
+      "published": "2026-11-19T18:00:00+00:00",
+      "category": "API・MCP",
+      "priority": "高",
+      "summary": "Gemini APIに数百ものツールへのアクセスを少トークンで実現する「Tool Retrieval」機能がプレビュー公開された。AIエージェントが多数のツールから必要なものを動的に選択・利用できるようになる。",
+      "technical": "大量のツール定義を毎回プロンプトに含めるとトークン消費やコンテキスト長制限が課題となるが、Tool Retrieval機構により、必要なツールのみを選択してエージェントに渡す仕組みを提供していると推測される。",
+      "impact": "多数の外部APIやツールと連携する高度なAIエージェントシステムの設計・開発において、APIコストの削減とコンテキスト長管理の効率化に寄与する。",
+      "outlook": "プレビュー版の制限事項、対応しているツールの最大数、および呼び出しレイテンシへの影響を確認する必要がある。"
+    },
+    {
+      "title": "Azure Cobalt 200 VMs now available, proven on real workloads and built for the agentic era",
+      "url": "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/",
+      "source": "Azure Blog",
+      "published": "2026-11-17T18:20:00+00:00",
+      "category": "Azure・クラウド",
+      "priority": "高",
+      "summary": "Azure Cobalt 200仮想マシンが一般提供（GA）開始された。クラウドネイティブアプリやデータベースに加え、エージェント型AIワークロード向けに最適化されている。",
+      "technical": "ARMベースの独自シリコン（Cobalt 200）を活用し、エージェントAIの推論処理や各種開発ツール、データベース処理においてパフォーマンスと電力効率を向上させている。",
+      "impact": "Azure上でAIエージェントやクラウドネイティブな基盤を運用する際、インフラのコストパフォーマンス向上の選択肢となる。",
+      "outlook": "既存のx86ベースインスタンスと比較した特定ワークロードでの価格性能比や、対応ミドルウェアの検証が求められる。"
+    },
+    {
+      "title": "Amazon EBS announces Adaptive Volumes that charge for the storage you use, not the volume size you provision",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes",
+      "source": "AWS What's New",
+      "published": "2026-11-30T17:01:00+00:00",
+      "category": "その他",
+      "priority": "高",
+      "summary": "Amazon EBSが、プロビジョニングしたボリュームサイズではなく、実際に使用しているデータ量に基づいて課金される「Adaptive Volumes」を発表した。",
+      "technical": "gp3a（General Purpose Adaptive）およびio2a（Provisioned IOPS Adaptive）の各ボリュームタイプが提供され、将来の拡張を見越した過剰な容量確保コストを削減する仕組み。",
+      "impact": "クラウドインフラのコスト最適化設計において、ストレージ容量のサイジング方針や運用コスト見積もりを大きく変える可能性があり、コスト削減効果が大きい。",
+      "outlook": "適用条件や対応リージョン、従来のボリュームタイプからの移行手順、コスト削減の具体的な算出方法を確認する。"
+    },
+    {
+      "title": "Amazon EBS now supports multi-Availability Zone volumes",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes",
+      "source": "AWS What's New",
+      "published": "2026-11-30T16:45:00+00:00",
+      "category": "その他",
+      "priority": "中",
+      "summary": "Amazon EBSがマルチAZボリュームのサポートを開始し、単一リージョン内の2つの独立したAZ間でデータを同期書き込みできるようになった。",
+      "technical": "従来の単一AZ内でのレプリケーションに加え、待機系AZへの同期書き込みをネイティブでサポートし、単一API呼び出しによるフェイルオーバーや高耐久性（10ナイン）を実現している。",
+      "impact": "独自にクロスAZレプリケーションや可用性確保の仕組みを構築・運用していたシステムの設計をシンプル化でき、可用性・耐障害性の向上の設計パターンが変わる。",
+      "outlook": "RPO（目標復旧時点）がゼロとなる仕組みの具体的なフェイルオーバー手順や、同期書き込みに伴うI/Oレイテンシへの影響を検証する。"
+    },
+    {
+      "title": "AWS Interconnect - last mile is now generally available with AT&T",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/",
+      "source": "AWS What's New",
+      "published": "2026-11-30T19:30:00+00:00",
+      "category": "その他",
+      "priority": "中",
+      "summary": "AT&Tとの提携による「AWS Interconnect - last mile」が一般提供（GA）開始され、マネージドかつ暗号化されたプライベート接続をオンプレミスや拠点からAWSへ容易に構築できるようになった。",
+      "technical": "デフォルトで2つの物理的に異なるロケーションと4つの冗長リンク、MACsecによる暗号化、1Gbpsから100Gbpsまでの帯域幅のオンデマンドスケーリングを提供する。",
+      "impact": "ハイブリッドクラウド環境におけるネットワーク設計や、専用線のプロビジョニング・ルーター設定にかかる運用負荷を大幅に軽減できる。",
+      "outlook": "日本国内のキャリア・拠点における利用可否や、既存のDirect Connect環境とのコスト・構成の比較検討を行う。"
+    }
+  ],
+  "learning": {
+    "title": "AIエージェント開発における「Tool Retrieval（ツール検索）」の仕組みとトークン最適化",
+    "reason": "Gemini API等で導入が進むTool Retrieval技術は、増え続けるAPIや外部ツールを効率的にLLMに紐付けるための重要なスケーラビリティ手法であるため。",
+    "task": "LLMのファンクション呼び出し（Function Calling）やツール定義の仕組みにおけるコンテキスト長・トークン消費のボトルネックを調べ、多数のツールを扱うエージェント設計での動的ルーティングのメリットと実装アプローチを10〜20分でまとめる。"
+  }
+}
