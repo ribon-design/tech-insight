@@ -8,6 +8,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import time
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from dotenv import load_dotenv
