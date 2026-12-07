@@ -147,16 +147,32 @@ RSSデータ:
         headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            result = json.loads(response.read())
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", errors="replace")
-        print(f"Gemini API Error HTTP {error.code}")
-        print(f"Error detail: {detail}")
-        raise RuntimeError(
-            f"Gemini API returned HTTP {error.code}"
-        ) from None
+
+    retryable_errors = {429, 500, 502, 503, 504}
+
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                result = json.loads(response.read())
+            break
+
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", errors="replace")
+
+            if error.code not in retryable_errors or attempt == 3:
+                print(f"Gemini API Error HTTP {error.code}")
+                print(f"Error detail: {detail}")
+                raise RuntimeError(
+                    f"Gemini API returned HTTP {error.code}"
+                ) from None
+
+            wait_seconds = 5 * (2 ** attempt)
+
+            print(
+                f"Gemini API HTTP {error.code}. "
+                f"Retry {attempt + 1}/3 after {wait_seconds} seconds."
+            )
+            time.sleep(wait_seconds)
     try:
         response_text = result["candidates"][0]["content"]["parts"][0]["text"]
         return json.loads(response_text)
