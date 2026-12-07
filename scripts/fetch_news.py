@@ -208,7 +208,7 @@ def main():
     result = gemini_analyze(raw)
     valid_items = {item["url"]: item for item in raw}
     news = [item for item in result.get("news", []) if item.get("url") in valid_items][:10]
-    generated_at = datetime.now(timezone.utc).astimezone()
+    datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Tokyo"))
     output = {
         "generated_at": generated_at.strftime("%Y-%m-%d %H:%M %Z"),
         "categories": ["生成AI・LLM", "Azure・クラウド", "API・MCP", "設計・アーキテクチャ", "セキュリティ"],
