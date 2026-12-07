@@ -28,7 +28,7 @@ jobs:
       - name: Generate news
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
         run: python scripts/fetch_news.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
