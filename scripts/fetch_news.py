@@ -8,9 +8,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-import time
-from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from dotenv import load_dotenv
 
@@ -209,7 +207,8 @@ def main():
     result = gemini_analyze(raw)
     valid_items = {item["url"]: item for item in raw}
     news = [item for item in result.get("news", []) if item.get("url") in valid_items][:10]
-    datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Tokyo"))
+    JST = timezone(timedelta(hours=9))
+    generated_at = datetime.now(timezone.utc).astimezone(JST)
     output = {
         "generated_at": generated_at.strftime("%Y-%m-%d %H:%M %Z"),
         "categories": ["生成AI・LLM", "Azure・クラウド", "API・MCP", "設計・アーキテクチャ", "セキュリティ"],
