@@ -167,7 +167,7 @@ RSSデータ:
                     f"Gemini API returned HTTP {error.code}"
                 ) from None
 
-            wait_seconds = 5 * (2 ** attempt)
+            wait_seconds = 30 * (2 ** attempt)
 
             print(
                 f"Gemini API HTTP {error.code}. "
@@ -205,7 +205,20 @@ def main():
             print(f"- [{item['source']}] {item['title']}")
         return
 
-    result = gemini_analyze(raw)
+    try:
+        result = gemini_analyze(raw)
+
+    except RuntimeError as error:
+        print(f"Gemini analysis failed: {error}")
+        print("Keeping existing data/news.json. Skipping news generation.")
+
+        if not os.path.exists("data/news.json"):
+            raise RuntimeError(
+                "Gemini failed and no existing data/news.json is available."
+            ) from None
+
+        return
+
     valid_items = {item["url"]: item for item in raw}
     news = [item for item in result.get("news", []) if item.get("url") in valid_items][:10]
     JST = timezone(timedelta(hours=9))
